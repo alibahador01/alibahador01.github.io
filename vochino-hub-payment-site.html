@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#06080b">
+    <title>Vochino-Hub⁰¹ | پرداخت امن</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-dark: #06080b;
+            --mint: #20e6ae;
+            --amber: #e7a23c;
+            --gold: #fbbf24;
+            --text-main: #f4f7f8;
+            --text-secondary: #cbd5e1;
+            --text-muted: #889199;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            background-color: var(--bg-dark);
+            min-height: 100%;
+        }
+
+        body {
+            color: var(--text-main);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 22px 16px 48px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ================= Ambient Depth ================= */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(75px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orb-a {
+            width: 320px;
+            height: 320px;
+            top: -120px;
+            right: -90px;
+            background: radial-gradient(circle, rgba(32, 230, 174, 0.15), transparent 70%);
+        }
+
+        .orb-b {
+            width: 280px;
+            height: 280px;
+            bottom: -100px;
+            left: -80px;
+            background: radial-gradient(circle, rgba(231, 162, 60, 0.11), transparent 70%);
+        }
+
+        .grain {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.045;
+            mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ================= Corporate Brand & Header ================= */
+        .corporate-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .corporate-badge svg {
+            width: 15px;
+            height: 15px;
+            color: var(--mint);
+            flex-shrink: 0;
+        }
+
+        .header {
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-family: 'Space Grotesk', 'Vazirmatn', sans-serif;
+            font-size: clamp(25px, 6.2vw, 31px);
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            direction: ltr;
+            background: linear-gradient(135deg, #ffffff 0%, #d1fae5 55%, var(--mint) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 400;
+            margin-top: 6px;
+        }
+
+        /* ================= Official Three Vouchers Strip ================= */
+        .partners {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .p-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.7px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 999px;
+            padding: 5px 10px;
+        }
+
+        .p-chip i {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .p-chip i.c1 { background: #ff5500; box-shadow: 0 0 6px #ff5500; }
+        .p-chip i.c2 { background: #00e676; box-shadow: 0 0 6px #00e676; }
+        .p-chip i.c3 { background: #ffd000; box-shadow: 0 0 6px #ffd000; }
+
+        /* ================= Official Voucher Logo Slider ================= */
+        .slider-wrapper {
+            width: 100%;
+            margin-top: 18px;
+        }
+
+        .slider-viewport {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 22px;
+        }
+
+        .slider-track {
+            display: flex;
+            direction: ltr;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .slide {
+            flex: 0 0 100%;
+            width: 100%;
+            direction: rtl;
+            background: linear-gradient(145deg, rgba(16, 20, 28, 0.96), rgba(8, 10, 15, 0.99));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 22px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        }
+
+        .slide[data-theme="hot"] {
+            border-color: rgba(255, 85, 0, 0.32);
+            background: linear-gradient(145deg, rgba(28, 16, 12, 0.92), rgba(9, 11, 16, 0.98));
+        }
+
+        .slide[data-theme="utopia"] {
+            border-color: rgba(0, 230, 118, 0.3);
+            background: linear-gradient(145deg, rgba(10, 26, 22, 0.92), rgba(9, 11, 16, 0.98));
+        }
+
+        .slide[data-theme="ps"] {
+            border-color: rgba(255, 208, 0, 0.32);
+            background: linear-gradient(145deg, rgba(26, 23, 12, 0.92), rgba(9, 11, 16, 0.98));
+        }
+
+        .official-plaque {
+            width: 132px;
+            height: 76px;
+            border-radius: 14px;
+            background: linear-gradient(160deg, #17191e 0%, #07080b 65%, #111318 100%);
+            border: 1.5px solid rgba(234, 179, 8, 0.55);
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.65),
+                inset 0 1px 1px rgba(255, 230, 140, 0.25),
+                inset 0 -1px 2px rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 10px;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .official-plaque::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 45%);
+            pointer-events: none;
+        }
+
+        .official-plaque svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide-meta {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .slide-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.4px;
+            direction: ltr;
+        }
+
+        .slide-persian {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .slide-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .tag-hot {
+            background: rgba(255, 85, 0, 0.14);
+            border: 1px solid rgba(255, 85, 0, 0.35);
+            color: #ff7a33;
+        }
+
+        .tag-utopia {
+            background: rgba(0, 230, 118, 0.12);
+            border: 1px solid rgba(0, 230, 118, 0.35);
+            color: #00e676;
+        }
+
+        .tag-ps {
+            background: rgba(255, 208, 0, 0.12);
+            border: 1px solid rgba(255, 208, 0, 0.35);
+            color: #ffd000;
+        }
+
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.8); }
+        }
+
+        /* Slider Dots */
+        .slider-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .slider-dot {
+            width: 8px;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: all 0.35s ease;
+        }
+
+        .slider-dot.active {
+            width: 26px;
+            background: var(--mint);
+            box-shadow: 0 0 10px rgba(32, 230, 174, 0.45);
+        }
+
+        /* ================= Payment Card & Verification System ================= */
+        .payment-section {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .bank-card {
+            background: linear-gradient(155deg, rgba(22, 31, 46, 0.95) 0%, rgba(11, 16, 24, 0.98) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 22px 20px;
+            position: relative;
+            box-shadow:
+                0 25px 50px -12px rgba(0, 0, 0, 0.72),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .bank-card::before {
+            content: "";
+            position: absolute;
+            top: -40%;
+            left: -20%;
+            width: 140%;
+            height: 80%;
+            background: radial-gradient(ellipse at center, rgba(32, 230, 174, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* ================= مراحل پرداخت (مبلغ / کارت / قوانین) ================= */
+        .form-step {
+            display: none;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+            transition: opacity 0.4s ease;
+        }
+
+        .form-step.active {
+            display: flex;
+        }
+
+        .step-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .step-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            transition: all 0.3s ease;
+        }
+
+        .step-dot.active {
+            width: 18px;
+            border-radius: 999px;
+            background: var(--mint);
+        }
+
+        .step-dot.done {
+            background: rgba(32, 230, 174, 0.5);
+        }
+
+        .step-label {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .step-icon {
+            width: 26px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--mint);
+            flex-shrink: 0;
+        }
+
+        .step-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .ghost-back {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            align-self: flex-start;
+            background: none;
+            border: none;
+            padding: 0;
+            margin-bottom: 14px;
+            color: var(--text-muted);
+            font-size: 12.5px;
+            font-weight: 600;
+            font-family: 'Vazirmatn', sans-serif;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .ghost-back:hover {
+            color: var(--text-main);
+        }
+
+        .ghost-back svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        /* ---- مرحله‌ی مبلغ ---- */
+        .amount-input-wrap {
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .amount-input {
+            width: 100%;
+            background: rgba(4, 7, 13, 0.62);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px 72px 15px 15px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+            direction: ltr;
+            text-align: left;
+            font-variant-numeric: tabular-nums;
+            font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+            transition: border-color 0.2s ease;
+        }
+
+        .amount-input:focus {
+            outline: none;
+            border-color: rgba(32, 230, 174, 0.55);
+        }
+
+        .amount-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .amount-suffix {
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            font-size: 12.5px;
+            font-weight: 600;
+            font-family: 'Vazirmatn', sans-serif;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .quick-amounts {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .quick-amount-chip {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 9px 4px;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: 'Vazirmatn', sans-serif;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quick-amount-chip:hover,
+        .quick-amount-chip.active {
+            border-color: rgba(32, 230, 174, 0.45);
+            color: var(--text-main);
+            background: rgba(32, 230, 174, 0.06);
+        }
+
+        /* ---- مرحله‌ی انتخاب کارت ---- */
+        .card-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .card-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(4, 7, 13, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 13px 15px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+
+        .card-option:hover {
+            border-color: rgba(32, 230, 174, 0.3);
+        }
+
+        .card-option.selected {
+            border-color: rgba(32, 230, 174, 0.7);
+            background: rgba(32, 230, 174, 0.08);
+        }
+
+        .card-option-radio {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid var(--text-muted);
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.25s ease;
+        }
+
+        .card-option.selected .card-option-radio {
+            border-color: var(--mint);
+        }
+
+        .card-option.selected .card-option-radio::after {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            border-radius: 50%;
+            background: var(--mint);
+        }
+
+        .card-option-number {
+            font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+            direction: ltr;
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 15px;
+            letter-spacing: 1px;
+        }
+
+        .add-card-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            background: transparent;
+            border: 1.5px dashed rgba(255, 255, 255, 0.18);
+            border-radius: 15px;
+            padding: 12px 15px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'Vazirmatn', sans-serif;
+            cursor: pointer;
+            margin-bottom: 14px;
+            transition: all 0.22s ease;
+        }
+
+        .add-card-row:hover {
+            border-color: rgba(32, 230, 174, 0.4);
+            color: var(--text-main);
+        }
+
+        .add-card-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(32, 230, 174, 0.1);
+            color: var(--mint);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .add-card-icon svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        .add-card-form {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .add-card-form.show {
+            display: flex;
+        }
+
+        .add-card-form .amount-input {
+            padding: 13px 15px;
+            font-size: 14px;
+        }
+
+        .confirm-btn.small-btn {
+            width: auto;
+            padding: 0 18px;
+            height: 48px;
+            white-space: nowrap;
+            font-size: 13px;
+        }
+
+        /* ---- جمع‌بندی مبلغ فاکتور (مرحله‌ی نهایی) ---- */
+        .data-box.highlight {
+            border-color: rgba(32, 230, 174, 0.35);
+            background: rgba(32, 230, 174, 0.05);
+        }
+
+        .data-sublabel {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .amount-hint {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin: -4px 0 12px;
+        }
+
+        /* ---- جعبه‌ی هشدار (مکمل notice-box، با رنگ کهربایی) ---- */
+        .warning-box {
+            margin-top: 12px;
+            background: rgba(231, 162, 60, 0.07);
+            border: 1px solid rgba(231, 162, 60, 0.22);
+            border-right: 3px solid var(--amber);
+            padding: 13px 15px;
+            border-radius: 14px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .warning-box svg {
+            width: 18px;
+            height: 18px;
+            color: var(--amber);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .warning-box strong {
+            color: var(--gold);
+            font-weight: 800;
+        }
+
+        .verify-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .verify-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        /* Custom Checkbox UI */
+        .custom-cb {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            border: 2px solid var(--text-muted);
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .custom-cb.loading {
+            border-color: var(--mint);
+        }
+
+        .custom-cb.checked {
+            background: var(--mint);
+            border-color: var(--mint);
+        }
+
+        .custom-cb.error {
+            border-color: #ef4444;
+        }
+
+        .cb-text {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-top: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .custom-cb.checked ~ .cb-text {
+            color: var(--text-main);
+        }
+
+        /* Spinner Animation */
+        .spinner {
+            display: none;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(32, 230, 174, 0.2);
+            border-top-color: var(--mint);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        .custom-cb.loading .spinner {
+            display: block;
+        }
+
+        /* Checkmark SVG */
+        .checkmark {
+            display: none;
+            width: 14px;
+            height: 14px;
+            color: #06080b;
+        }
+
+        .custom-cb.checked .checkmark {
+            display: block;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Error Text */
+        .error-text {
+            display: none;
+            font-size: 11px;
+            color: #ef4444;
+            margin-top: 4px;
+            margin-right: 34px;
+            font-weight: 600;
+        }
+
+        .error-text.show {
+            display: block;
+        }
+
+        /* Confirm Button */
+        .confirm-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #20e6ae 0%, #10b981 100%);
+            color: #06080b;
+            border: none;
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 14.5px;
+            font-weight: 800;
+            font-family: 'Vazirmatn', sans-serif;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(32, 230, 174, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .confirm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(32, 230, 174, 0.35);
+        }
+
+        .confirm-btn:active {
+            transform: translateY(0);
+        }
+
+        .confirm-btn.loading {
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        .btn-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2.5px solid rgba(6, 8, 11, 0.2);
+            border-top-color: #06080b;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .confirm-btn.loading .btn-spinner {
+            display: block;
+        }
+
+        .confirm-btn.loading .btn-text {
+            display: none;
+        }
+
+        /* Card Info (Hidden State) */
+        #cardInfo {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        #cardInfo.show {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Existing Card Styles */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .card-type-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .card-chip {
+            width: 28px;
+            height: 20px;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #fde68a 0%, #d97706 100%);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            position: relative;
+            opacity: 0.92;
+        }
+
+        .card-chip::after {
+            content: "";
+            position: absolute;
+            inset: 4px;
+            border: 1px solid rgba(120, 53, 15, 0.35);
+            border-radius: 2px;
+        }
+
+        .blubank-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #ffffff;
+            padding: 5px 11px 5px 12px;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0, 102, 255, 0.25);
+            direction: ltr;
+        }
+
+        .blubank-badge svg {
+            height: 18px;
+            width: auto;
+            display: block;
+        }
+
+        .card-owner-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .card-owner {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .card-owner span {
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 14.5px;
+            margin-right: 4px;
+        }
+
+        .verified-account-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--mint);
+            background: rgba(32, 230, 174, 0.1);
+            border: 1px solid rgba(32, 230, 174, 0.24);
+            padding: 3px 8px;
+            border-radius: 8px;
+        }
+
+        .verified-account-tag svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        /* Copy Boxes */
+        .data-box {
+            background: rgba(4, 7, 13, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 13px 15px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            user-select: none;
+            width: 100%;
+            text-align: right;
+        }
+
+        .data-box:last-child {
+            margin-bottom: 0;
+        }
+
+        .data-box:hover {
+            background: rgba(10, 16, 28, 0.88);
+            border-color: rgba(32, 230, 174, 0.45);
+            box-shadow: 0 0 20px rgba(32, 230, 174, 0.08);
+        }
+
+        .data-box:active {
+            transform: scale(0.985);
+        }
+
+        .data-box.copied {
+            border-color: rgba(32, 230, 174, 0.7);
+            background: rgba(32, 230, 174, 0.08);
+        }
+
+        .data-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .data-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .data-value {
+            font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+            font-variant-numeric: tabular-nums;
+            direction: ltr;
+            text-align: left;
+            color: #ffffff;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .data-value.card-num {
+            font-size: clamp(16px, 4.4vw, 18.5px);
+            letter-spacing: 1.6px;
+        }
+
+        .data-value.sheba-num {
+            font-size: clamp(10.5px, 2.95vw, 13px);
+            letter-spacing: 0.35px;
+        }
+
+        .copy-btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(32, 230, 174, 0.1);
+            border: 1px solid rgba(32, 230, 174, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--mint);
+            flex-shrink: 0;
+            transition: all 0.25s ease;
+        }
+
+        .data-box:hover .copy-btn-icon {
+            background: rgba(32, 230, 174, 0.18);
+        }
+
+        .data-box.copied .copy-btn-icon {
+            background: rgba(16, 185, 129, 0.22);
+            border-color: rgba(16, 185, 129, 0.5);
+            color: #34d399;
+            transform: scale(1.05);
+        }
+
+        .copy-btn-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* ================= Notice Box (Updated) ================= */
+        .notice-box {
+            margin-top: 18px;
+            background: rgba(32, 230, 174, 0.05);
+            border: 1px solid rgba(32, 230, 174, 0.15);
+            border-right: 3px solid var(--mint);
+            padding: 13px 15px;
+            border-radius: 14px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .notice-box svg {
+            width: 18px;
+            height: 18px;
+            color: var(--mint);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* ================= Trust Footer ================= */
+        .trust-footer {
+            margin-top: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+            opacity: 0.85;
+        }
+
+        .trust-footer svg {
+            width: 13px;
+            height: 13px;
+            color: var(--mint);
+        }
+
+        /* ================= Floating Toast ================= */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(14, 19, 25, 0.96);
+            border: 1px solid rgba(32, 230, 174, 0.4);
+            color: #ecfdf5;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(12px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 100;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast svg {
+            width: 16px;
+            height: 16px;
+            color: var(--mint);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="grain"></div>
+
+    <div class="container">
+        <!-- Corporate Brand Badge -->
+        <div class="corporate-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>تجارت الکترونیک بهادر</span>
+        </div>
+
+        <!-- Main Header -->
+        <header class="header">
+            <h1>VOCHINO-HUB ⁰¹</h1>
+            <p>پلتفرم رسمی خرید و فروش ووچر | کنترل کامل معامله</p>
+        </header>
+
+        <!-- Official Three Vouchers Strip -->
+        <div class="partners" aria-label="ووچرهای رسمی">
+            <span class="p-chip"><i class="c1"></i>HOT&nbsp;VOUCHER</span>
+            <span class="p-chip"><i class="c2"></i>UTOPIA</span>
+            <span class="p-chip"><i class="c3"></i>PS&nbsp;VOUCHERS</span>
+        </div>
+
+        <!-- Official Voucher Logo Slider -->
+        <div class="slider-wrapper">
+            <div class="slider-viewport" id="slider">
+                <div class="slider-track" id="sliderTrack">
+                    <!-- Slide 1 -->
+                    <div class="slide" data-theme="hot">
+                        <div class="slide-meta">
+                            <div class="slide-title">HOT VOUCHER</div>
+                            <div class="slide-persian">هات ووچر رسمی</div>
+                            <div class="slide-tag tag-hot">
+                                <span class="pulse-dot"></span>
+                                <span>فعال و آماده</span>
+                            </div>
+                        </div>
+                        <div class="official-plaque" aria-label="لوگوی رسمی Hot Voucher">
+                            <svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M90 6 C96 15, 102 22, 101 30 C100 35, 96 38, 90 38 C84 38, 79 34, 80 28 C81 24, 83 22, 85 20 C84 24, 86 27, 89 27 C87 21, 88 13, 90 6 Z" fill="#FF5500"/>
+                                <path d="M97 16 C103 21, 107 27, 105 33 C104 36, 100 38, 96 38 C99 34, 99 28, 97 22 Z" fill="#FF7A1A"/>
+                                <path d="M22 28 H34 V44 H50 V28 H62 V66 H50 V52 H34 V66 H22 Z" fill="none" stroke="#FF5500" stroke-width="3.2" stroke-linejoin="round"/>
+                                <circle cx="90" cy="47" r="19" fill="none" stroke="#FF5500" stroke-width="3.2"/>
+                                <circle cx="90" cy="47" r="11" fill="#FF5500"/>
+                                <path d="M116 28 H158 V38 H143 V66 H131 V38 H116 Z" fill="none" stroke="#FF5500" stroke-width="3.2" stroke-linejoin="round"/>
+                                <text x="90" y="86" text-anchor="middle" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="18.5" letter-spacing="0.5" fill="#FF5500">voucher</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="slide" data-theme="utopia">
+                        <div class="slide-meta">
+                            <div class="slide-title">UTOPIA</div>
+                            <div class="slide-persian">یو ووچر رسمی</div>
+                            <div class="slide-tag tag-utopia">
+                                <span class="pulse-dot"></span>
+                                <span>فعال و آماده</span>
+                            </div>
+                        </div>
+                        <div class="official-plaque" aria-label="لوگوی رسمی Utopia">
+                            <svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M52 24 L34 38 L52 52" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="90" cy="38" r="16" fill="none" stroke="#FFFFFF" stroke-width="6.5"/>
+                                <line x1="70" y1="58" x2="110" y2="18" stroke="#00E676" stroke-width="6.5" stroke-linecap="round"/>
+                                <path d="M128 24 L146 38 L128 52" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <text x="90" y="84" text-anchor="middle" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="17" letter-spacing="6.5" fill="#00E676">UTOPIA</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="slide" data-theme="ps">
+                        <div class="slide-meta">
+                            <div class="slide-title">PS VOUCHERS</div>
+                            <div class="slide-persian">پریمیوم ووچر رسمی</div>
+                            <div class="slide-tag tag-ps">
+                                <span class="pulse-dot"></span>
+                                <span>فعال و آماده</span>
+                            </div>
+                        </div>
+                        <div class="official-plaque" aria-label="لوگوی رسمی PS Vouchers">
+                            <svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="24,14 58,28 58,52 24,38" fill="#8B9098"/>
+                                <polygon points="24,46 58,60 58,84 24,70" fill="#E5E7EB"/>
+                                <polygon points="94,14 60,28 60,52 94,38" fill="#FFD000"/>
+                                <text x="72" y="65" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="19" fill="#FFFFFF">PS</text>
+                                <text x="72" y="82" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="600" font-size="12.5" letter-spacing="0.4" fill="#E5E7EB">VOUCHERS</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slider-controls" aria-label="ناوبری اسلایدر">
+                <button type="button" class="slider-dot active" data-index="0" aria-label="هات ووچر"></button>
+                <button type="button" class="slider-dot" data-index="1" aria-label="یو ووچر"></button>
+                <button type="button" class="slider-dot" data-index="2" aria-label="پریمیوم ووچر"></button>
+            </div>
+        </div>
+
+        <!-- Payment Section -->
+        <section class="payment-section">
+            <div class="bank-card">
+
+                <!-- نشانگر مرحله -->
+                <div class="step-dots" id="stepDots" aria-hidden="true">
+                    <span class="step-dot active" data-step="1"></span>
+                    <span class="step-dot" data-step="2"></span>
+                    <span class="step-dot" data-step="3"></span>
+                </div>
+                <div class="step-label" id="stepLabel">مرحله ۱ از ۳ · مبلغ واریز</div>
+
+                <!-- مرحله ۱: مبلغ واریز -->
+                <div class="form-step active" id="stepAmount" data-step="1">
+                    <div class="verify-header">
+                        <div class="card-type-label">
+                            <div class="step-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="6" width="20" height="12" rx="2.5"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M6 9h.01M18 15h.01"/>
+                                </svg>
+                            </div>
+                            <span>مبلغ واریزی خود را مشخص کنید</span>
+                        </div>
+                    </div>
+
+                    <div class="amount-input-wrap">
+                        <input type="text" inputmode="numeric" id="amountInput" class="amount-input" placeholder="۰" autocomplete="off">
+                        <span class="amount-suffix">تومان</span>
+                    </div>
+                    <div class="error-text" id="errAmount">❌ مبلغ را به‌درستی وارد کنید</div>
+
+                    <div class="quick-amounts">
+                        <button type="button" class="quick-amount-chip" data-amount="200000">۲۰۰ هزار</button>
+                        <button type="button" class="quick-amount-chip" data-amount="500000">۵۰۰ هزار</button>
+                        <button type="button" class="quick-amount-chip" data-amount="1000000">۱ میلیون</button>
+                    </div>
+
+                    <button type="button" class="confirm-btn" id="amountNextBtn">
+                        <span class="btn-text">ادامه</span>
+                    </button>
+                </div>
+
+                <!-- مرحله ۲: انتخاب کارت مبدأ -->
+                <div class="form-step" id="stepCard" data-step="2">
+                    <button type="button" class="ghost-back" data-back="1">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                        <span>بازگشت</span>
+                    </button>
+
+                    <div class="verify-header">
+                        <div class="card-type-label">
+                            <div class="step-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="5" width="20" height="14" rx="3"/>
+                                    <path d="M2 10h20"/>
+                                </svg>
+                            </div>
+                            <span>پرداخت را از کدام کارت انجام می‌دهید؟</span>
+                        </div>
+                    </div>
+
+                    <div class="card-list" id="cardList"></div>
+
+                    <button type="button" class="add-card-row" id="addCardRow">
+                        <span class="add-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                        </span>
+                        <span>افزودن کارت جدید</span>
+                    </button>
+
+                    <div class="add-card-form" id="addCardForm">
+                        <input type="text" inputmode="numeric" id="newCardInput" class="amount-input" placeholder="شماره کارت ۱۶ رقمی" maxlength="16" autocomplete="off">
+                        <button type="button" class="confirm-btn small-btn" id="saveCardBtn"><span class="btn-text">افزودن</span></button>
+                    </div>
+
+                    <div class="error-text" id="errCard">❌ یک کارت را انتخاب کنید</div>
+
+                    <button type="button" class="confirm-btn" id="cardNextBtn">
+                        <span class="btn-text">تأیید و ادامه</span>
+                    </button>
+                </div>
+
+                <!-- مرحله ۳: تأیید قوانین (آخرین قدم، درست پیش از نمایش شماره کارت) -->
+                <div class="form-step" id="verificationForm" data-step="3">
+                    <button type="button" class="ghost-back" data-back="2">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                        <span>بازگشت</span>
+                    </button>
+
+                    <div class="verify-header">
+                        <div class="card-type-label">
+                            <div class="card-chip" aria-hidden="true"></div>
+                            <span>تأیید نهایی پیش از نمایش اطلاعات</span>
+                        </div>
+                        <div class="blubank-badge" aria-label="بلوبانک">
+                            <svg viewBox="0 0 112 28" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="0" y="2" width="24" height="24" rx="7" fill="#0066FF"/>
+                                <path d="M8.5 7.5v13h4.2c2.6 0 4.3-1.5 4.3-3.8 0-1.5-.8-2.7-2-3.2 1-.5 1.6-1.5 1.6-2.7 0-2-1.5-3.3-3.9-3.3H8.5zm2.4 2h1.6c1.1 0 1.8.6 1.8 1.5s-.7 1.5-1.8 1.5h-1.6V9.5zm0 4.8h1.8c1.2 0 2 .7 2 1.7s-.8 1.7-2 1.7h-1.8v-3.4z" fill="#ffffff"/>
+                                <text x="31" y="19.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="16" letter-spacing="-0.4" fill="#0F172A">blu<tspan fill="#0066FF">bank</tspan></text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <!-- Checkbox 1 -->
+                        <div class="checkbox-row" id="cb1Row">
+                            <div class="custom-cb" id="cb1Box">
+                                <div class="spinner"></div>
+                                <svg class="checkmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <div class="cb-text">متعهد می‌شوم واریز را صرفاً از کارت ثبت‌شده به نام خودم انجام دهم</div>
+                        </div>
+                        <div class="error-text" id="err1">❌ این مورد الزامی است</div>
+
+                        <!-- Checkbox 2 -->
+                        <div class="checkbox-row" id="cb2Row">
+                            <div class="custom-cb" id="cb2Box">
+                                <div class="spinner"></div>
+                                <svg class="checkmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <div class="cb-text">قوانین و شرایط استفاده از خدمات Vochino-Hub را مطالعه کرده و می‌پذیرم</div>
+                        </div>
+                        <div class="error-text" id="err2">❌ این مورد الزامی است</div>
+                    </div>
+
+                    <button type="button" class="confirm-btn" id="confirmBtn">
+                        <span class="btn-text">تأیید و ادامه واریز</span>
+                        <div class="btn-spinner"></div>
+                    </button>
+                </div>
+
+                <!-- Hidden Card Information (Revealed after verification) -->
+                <div id="cardInfo">
+                    <div class="card-header">
+                        <div class="card-type-label">
+                            <div class="card-chip" aria-hidden="true"></div>
+                            <span>کارت بانکی معتبر</span>
+                        </div>
+                        <div class="blubank-badge" aria-label="بلوبانک">
+                            <svg viewBox="0 0 112 28" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="0" y="2" width="24" height="24" rx="7" fill="#0066FF"/>
+                                <path d="M8.5 7.5v13h4.2c2.6 0 4.3-1.5 4.3-3.8 0-1.5-.8-2.7-2-3.2 1-.5 1.6-1.5 1.6-2.7 0-2-1.5-3.3-3.9-3.3H8.5zm2.4 2h1.6c1.1 0 1.8.6 1.8 1.5s-.7 1.5-1.8 1.5h-1.6V9.5zm0 4.8h1.8c1.2 0 2 .7 2 1.7s-.8 1.7-2 1.7h-1.8v-3.4z" fill="#ffffff"/>
+                                <text x="31" y="19.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="16" letter-spacing="-0.4" fill="#0F172A">blu<tspan fill="#0066FF">bank</tspan></text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="card-owner-row">
+                        <div class="card-owner">صاحب حساب: <span>علی بهادر</span></div>
+                        <div class="verified-account-tag">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <span>تأیید شده</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="data-box" data-copy="6219861819068106" data-label="شماره کارت">
+                        <div class="data-info">
+                            <div class="data-label">شماره کارت (لمس برای کپی)</div>
+                            <div class="data-value card-num">6219 8618 1906 8106</div>
+                        </div>
+                        <div class="copy-btn-icon" aria-hidden="true">
+                            <svg class="icon-copy" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <button type="button" class="data-box" data-copy="IR840560611828006151570001" data-label="شماره شبا">
+                        <div class="data-info">
+                            <div class="data-label">شماره شبا (لمس برای کپی)</div>
+                            <div class="data-value sheba-num">IR84 0560 6118 2800 6151 5700 01</div>
+                        </div>
+                        <div class="copy-btn-icon" aria-hidden="true">
+                            <svg class="icon-copy" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <button type="button" class="data-box highlight" id="amountBox" data-copy="" data-label="مبلغ دقیق واریز">
+                        <div class="data-info">
+                            <div class="data-label">مبلغ دقیق جهت واریز (لمس برای کپی)</div>
+                            <div class="data-value card-num" id="amountValue">—</div>
+                            <div class="data-sublabel" id="amountRequestedLabel"></div>
+                        </div>
+                        <div class="copy-btn-icon" aria-hidden="true">
+                            <svg class="icon-copy" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="amount-hint">این رقم، مبلغ دقیقِ شناسایی خودکار واریز شماست؛ دقیقاً همین عدد را وارد کنید، نه یک تومان کم یا زیاد.</div>
+
+                    <div class="notice-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v5l3 3"/>
+                        </svg>
+                        <div>معمولاً ظرف کمتر از ۲ دقیقه، واریز شما به‌صورت کاملاً خودکار شناسایی و به کیف‌پولتان اضافه می‌شود — نیازی به ارسال رسید یا اسکرین‌شات نیست.</div>
+                    </div>
+
+                    <div class="warning-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+                            <path d="M12 9v4"/>
+                            <path d="M12 17h.01"/>
+                        </svg>
+                        <div><strong>توجه:</strong> واریز باید دقیقاً از همان کارت بانکی ثبت‌شده به نام شما انجام شود. در غیر این صورت، واریز تأیید نخواهد شد و مبلغ ظرف حداکثر ۷۲ ساعت به حساب شما بازگردانده می‌شود.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Replaced Notice Box (Elegant and Subtle) -->
+            <div class="notice-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <div>
+                    جهت حفظ امنیت و مطابقت با قوانین، اطلاعات بانکی تنها پس از تأیید شما نمایش داده می‌شود. لطفاً وایز را دقیقاً به کارت بانکی ثبت‌شده به نام خودتان انجام دهید.
+                </div>
+            </div>
+
+            <!-- Trust Footer -->
+            <div class="trust-footer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <span>پرداخت امن و رمزنگاری‌شده در بستر VOCHINO-HUB</span>
+            </div>
+        </section>
+    </div>
+
+    <!-- Floating Copy Confirmation Toast -->
+    <div class="toast" id="copyToast" role="status" aria-live="polite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span id="toastMessage">کپی شد</span>
+    </div>
+
+    <script>
+        // ================= Slider Logic =================
+        const sliderTrack = document.getElementById('sliderTrack');
+        const dots = document.querySelectorAll('.slider-dot');
+        const sliderEl = document.getElementById('slider');
+        const totalSlides = dots.length;
+        let currentSlide = 0;
+        let sliderTimer = null;
+        const SLIDE_INTERVAL_MS = 6000;
+
+        function goToSlide(index) {
+            dots[currentSlide].classList.remove('active');
+            currentSlide = (index + totalSlides) % totalSlides;
+            sliderTrack.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+            dots[currentSlide].classList.add('active');
+        }
+
+        function startSlider() {
+            stopSlider();
+            sliderTimer = setInterval(() => {
+                goToSlide(currentSlide + 1);
+            }, SLIDE_INTERVAL_MS);
+        }
+
+        function stopSlider() {
+            if (sliderTimer) {
+                clearInterval(sliderTimer);
+                sliderTimer = null;
+            }
+        }
+
+        dots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+                const targetIndex = Number(dot.getAttribute('data-index'));
+                goToSlide(targetIndex);
+                startSlider();
+            });
+        });
+
+        sliderEl.addEventListener('mouseenter', stopSlider);
+        sliderEl.addEventListener('mouseleave', startSlider);
+        startSlider();
+
+        // ================= مراحل پرداخت (مبلغ ← انتخاب کارت ← قوانین) =================
+        // توجه برای وصل‌شدن به بک‌اند: هر جا «TODO (backend)» نوشته شده، باید با یک
+        // فراخوانی واقعی به API خودِ ربات جایگزین شود (نه مستقیم به آبان‌گیت — کلید API
+        // فقط سمت سرور ربات می‌ماند). فعلاً همه‌چیز با داده‌ی نمونه کار می‌کند تا رابط
+        // کاربری قابل تست باشد.
+
+        const MIN_DEPOSIT_TOMAN = 50000; // حداقل مبلغ قابل‌قبول برای واریز (قابل تغییر)
+
+        // TODO (backend): این لیست باید از GET /api/web-deposit/session بیاد — فقط همان
+        // کارت‌هایی که خودِ کاربر قبلاً در ربات ثبت کرده، به‌صورت ماسک‌شده.
+        let userCards = ['6037991234566331', '6104331234561125'];
+
+        let depositAmountToman = 0;
+        let selectedCardIndex = -1;
+
+        const stepEls = {
+            1: document.getElementById('stepAmount'),
+            2: document.getElementById('stepCard'),
+            3: document.getElementById('verificationForm'),
+        };
+        const stepDotEls = document.querySelectorAll('.step-dot');
+        const stepLabelEl = document.getElementById('stepLabel');
+        const STEP_LABELS = { 1: 'مبلغ واریز', 2: 'انتخاب کارت', 3: 'تأیید قوانین' };
+        const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+        function toFaDigits(value) {
+            return String(value).replace(/[0-9]/g, (d) => FA_DIGITS[d]);
+        }
+
+        function formatToman(value) {
+            return Number(value || 0).toLocaleString('en-US');
+        }
+
+        function goToStep(n) {
+            Object.values(stepEls).forEach((el) => el.classList.remove('active'));
+            stepEls[n].classList.add('active');
+            stepDotEls.forEach((dot) => {
+                const d = Number(dot.dataset.step);
+                dot.classList.toggle('active', d === n);
+                dot.classList.toggle('done', d < n);
+            });
+            stepLabelEl.textContent = `مرحله ${toFaDigits(n)} از ۳ · ${STEP_LABELS[n]}`;
+        }
+
+        document.querySelectorAll('.ghost-back').forEach((btn) => {
+            btn.addEventListener('click', () => goToStep(Number(btn.dataset.back)));
+        });
+
+        // ---------- مرحله ۱: مبلغ ----------
+        const amountInput = document.getElementById('amountInput');
+        const errAmount = document.getElementById('errAmount');
+        const amountNextBtn = document.getElementById('amountNextBtn');
+        const quickChips = document.querySelectorAll('.quick-amount-chip');
+
+        amountInput.addEventListener('input', () => {
+            const digits = amountInput.value.replace(/[^\d]/g, '');
+            depositAmountToman = digits ? Number(digits) : 0;
+            amountInput.value = digits ? formatToman(digits) : '';
+            quickChips.forEach((c) => c.classList.toggle('active', Number(c.dataset.amount) === depositAmountToman));
+            errAmount.classList.remove('show');
+        });
+
+        quickChips.forEach((chip) => {
+            chip.addEventListener('click', () => {
+                depositAmountToman = Number(chip.dataset.amount);
+                amountInput.value = formatToman(depositAmountToman);
+                quickChips.forEach((c) => c.classList.toggle('active', c === chip));
+                errAmount.classList.remove('show');
+            });
+        });
+
+        amountNextBtn.addEventListener('click', () => {
+            if (!depositAmountToman || depositAmountToman < MIN_DEPOSIT_TOMAN) {
+                errAmount.textContent = `❌ حداقل مبلغ واریز ${formatToman(MIN_DEPOSIT_TOMAN)} تومان است`;
+                errAmount.classList.add('show');
+                return;
+            }
+            renderCardList();
+            goToStep(2);
+        });
+
+        // ---------- مرحله ۲: انتخاب کارت مبدأ ----------
+        const cardListEl = document.getElementById('cardList');
+        const addCardRow = document.getElementById('addCardRow');
+        const addCardForm = document.getElementById('addCardForm');
+        const newCardInput = document.getElementById('newCardInput');
+        const saveCardBtn = document.getElementById('saveCardBtn');
+        const errCard = document.getElementById('errCard');
+        const cardNextBtn = document.getElementById('cardNextBtn');
+
+        function maskCard(num) {
+            const last4 = num.replace(/\D/g, '').slice(-4);
+            return '•••• ' + last4;
+        }
+
+        function renderCardList() {
+            cardListEl.innerHTML = '';
+            userCards.forEach((num, i) => {
+                const el = document.createElement('div');
+                el.className = 'card-option' + (i === selectedCardIndex ? ' selected' : '');
+                el.innerHTML = '<span class="card-option-radio" aria-hidden="true"></span>' +
+                    '<span class="card-option-number">' + maskCard(num) + '</span>';
+                el.addEventListener('click', () => selectCard(i));
+                cardListEl.appendChild(el);
+            });
+        }
+
+        function selectCard(i) {
+            selectedCardIndex = i;
+            errCard.classList.remove('show');
+            [...cardListEl.children].forEach((el, idx) => el.classList.toggle('selected', idx === i));
+        }
+
+        addCardRow.addEventListener('click', () => {
+            addCardForm.classList.add('show');
+            addCardRow.style.display = 'none';
+            newCardInput.focus();
+        });
+
+        newCardInput.addEventListener('input', () => {
+            newCardInput.value = newCardInput.value.replace(/[^\d]/g, '').slice(0, 16);
+        });
+
+        saveCardBtn.addEventListener('click', () => {
+            const digits = newCardInput.value.replace(/\D/g, '');
+            if (digits.length < 16) {
+                newCardInput.focus();
+                return;
+            }
+            // TODO (backend): اینجا باید یک POST به بک‌اند ربات بزنه تا کارت واقعاً و برای
+            // همیشه ذخیره بشه؛ فعلاً فقط همین صفحه و همین بازدید اضافه می‌شه.
+            userCards.push(digits);
+            renderCardList();
+            selectCard(userCards.length - 1);
+            newCardInput.value = '';
+            addCardForm.classList.remove('show');
+            addCardRow.style.display = 'flex';
+        });
+
+        cardNextBtn.addEventListener('click', () => {
+            if (selectedCardIndex === -1) {
+                errCard.classList.add('show');
+                return;
+            }
+            goToStep(3);
+        });
+
+        // ================= Verification & Loader Logic =================
+        let cb1Checked = false;
+        let cb2Checked = false;
+        let cb1Loading = false;
+        let cb2Loading = false;
+
+        const cb1Row = document.getElementById('cb1Row');
+        const cb2Row = document.getElementById('cb2Row');
+        const cb1Box = document.getElementById('cb1Box');
+        const cb2Box = document.getElementById('cb2Box');
+        const err1 = document.getElementById('err1');
+        const err2 = document.getElementById('err2');
+        const confirmBtn = document.getElementById('confirmBtn');
+        const verificationForm = document.getElementById('verificationForm');
+        const cardInfo = document.getElementById('cardInfo');
+        const amountBox = document.getElementById('amountBox');
+        const amountValueEl = document.getElementById('amountValue');
+        const amountRequestedLabel = document.getElementById('amountRequestedLabel');
+
+        // Checkbox 1 Logic (2 Seconds)
+        cb1Row.addEventListener('click', () => {
+            if (cb1Loading) return;
+            if (cb1Checked) {
+                // Uncheck instantly
+                cb1Checked = false;
+                cb1Box.classList.remove('checked');
+                return;
+            }
+
+            cb1Loading = true;
+            cb1Box.classList.add('loading');
+            err1.classList.remove('show');
+            cb1Box.classList.remove('error');
+
+            setTimeout(() => {
+                cb1Loading = false;
+                cb1Checked = true;
+                cb1Box.classList.remove('loading');
+                cb1Box.classList.add('checked');
+            }, 2000);
+        });
+
+        // Checkbox 2 Logic (2 Seconds)
+        cb2Row.addEventListener('click', () => {
+            if (cb2Loading) return;
+            if (cb2Checked) {
+                // Uncheck instantly
+                cb2Checked = false;
+                cb2Box.classList.remove('checked');
+                return;
+            }
+
+            cb2Loading = true;
+            cb2Box.classList.add('loading');
+            err2.classList.remove('show');
+            cb2Box.classList.remove('error');
+
+            setTimeout(() => {
+                cb2Loading = false;
+                cb2Checked = true;
+                cb2Box.classList.remove('loading');
+                cb2Box.classList.add('checked');
+            }, 2000);
+        });
+
+        // Confirm Button Logic (4 Seconds)
+        confirmBtn.addEventListener('click', () => {
+            let hasError = false;
+
+            if (!cb1Checked) {
+                err1.classList.add('show');
+                cb1Box.classList.add('error');
+                hasError = true;
+            }
+
+            if (!cb2Checked) {
+                err2.classList.add('show');
+                cb2Box.classList.add('error');
+                hasError = true;
+            }
+
+            if (hasError) {
+                // Shake animation effect for button (optional, but adds nice feedback)
+                confirmBtn.style.transform = 'translateX(5px)';
+                setTimeout(() => confirmBtn.style.transform = 'translateX(-5px)', 100);
+                setTimeout(() => confirmBtn.style.transform = 'translateX(0)', 200);
+                return;
+            }
+
+            // Both checked -> Start 4 second loading
+            confirmBtn.classList.add('loading');
+
+            setTimeout(() => {
+                // TODO (backend): payableToman باید از پاسخ واقعیِ ساخت فاکتور آبان‌گیت
+                // (createInvoice) بیاد، نه این‌جا نمونه‌سازی بشه. آن چند تومان اضافه،
+                // همان چیزیه که آبان برای تشخیص خودکار از روی پیامک بانک لازم دارد.
+                const extra = 10 + Math.floor(Math.random() * 90);
+                const payableToman = depositAmountToman + extra;
+                amountValueEl.textContent = formatToman(payableToman) + ' تومان';
+                amountBox.setAttribute('data-copy', String(payableToman));
+                amountRequestedLabel.textContent = 'مبلغ درخواستی شما: ' + formatToman(depositAmountToman) + ' تومان';
+
+                // Hide verification form, show card info
+                verificationForm.style.display = 'none';
+                cardInfo.classList.add('show');
+            }, 4000);
+        });
+
+        // ================= Copy to Clipboard Logic =================
+        const copyBoxes = document.querySelectorAll('.data-box');
+        const toastEl = document.getElementById('copyToast');
+        const toastMsgEl = document.getElementById('toastMessage');
+        let toastTimer = null;
+
+        const COPY_ICON_SVG = '<svg class="icon-copy" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+        const CHECK_ICON_SVG = '<svg class="icon-copy" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+        function showCopyFeedback(box, label) {
+            const iconWrap = box.querySelector('.copy-btn-icon');
+            box.classList.add('copied');
+            iconWrap.innerHTML = CHECK_ICON_SVG;
+
+            toastMsgEl.textContent = label + ' با موفقیت کپی شد';
+            toastEl.classList.add('show');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove('show');
+            }, 2400);
+
+            clearTimeout(box._resetTimer);
+            box._resetTimer = setTimeout(() => {
+                box.classList.remove('copied');
+                iconWrap.innerHTML = COPY_ICON_SVG;
+            }, 2000);
+        }
+
+        function copyText(text, box, label) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showCopyFeedback(box, label))
+                    .catch(() => fallbackCopy(text, box, label));
+            } else {
+                fallbackCopy(text, box, label);
+            }
+        }
+
+        function fallbackCopy(text, box, label) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            textArea.style.top = '0';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showCopyFeedback(box, label);
+            } catch (err) {
+                // Silent fail if clipboard blocked
+            } finally {
+                textArea.remove();
+            }
+        }
+
+        copyBoxes.forEach((box) => {
+            box.addEventListener('click', () => {
+                const value = box.getAttribute('data-copy');
+                const label = box.getAttribute('data-label') || 'متن';
+                if (value) {
+                    copyText(value, box, label);
+                }
+            });
+        });
+    </script>
+</body>
+    </html>
